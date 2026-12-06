@@ -26,10 +26,13 @@ area, tests under `tests/` driven by `tests/TestRunner.php` (plus
 1. **Before committing**: `php -l` every touched file and run
    `php tests/TestRunner.php` until green (what CI runs). Update the
    README's structure/usage sections when the public surface changes.
-2. **Commit** (rules above) and **push**.
+2. **Commit** (rules above), **push** to a working branch and open a pull request to `main`.
 3. **Wait for CI** and fix until green — the required gate is `php -l` over
    every source (a syntax error blocks the merge); the bundled `TestRunner`
    runs visibly but does not yet gate.
+   The pull request merges through the **merge train** once its gate run is green — the
+   owner's pull requests automatically, anybody else's after the owner comments `/merge`.
+   Never push to `main`, never merge by hand.
 4. **Wait for the nightly**: on `main`, a green CI run triggers `nightly.yml`,
    which bundles the whole framework into `PHP-NetFramework.zip` and publishes
    a `nightly-yyyyMMdd` prerelease (GFS-pruned). Watch it; if it fails, fix,
